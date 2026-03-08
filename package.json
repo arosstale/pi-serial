@@ -1,6 +1,6 @@
 {
   "name": "@artale/pi-serial",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Hardware/IoT interface. List serial ports, identify devices (Arduino, ESP32, 3D printers), send/receive data, monitor sessions.",
   "keywords": ["pi-package", "pi-extension", "serial", "hardware", "iot", "arduino", "esp32", "uart"],
   "license": "MIT",

@@ -87,7 +87,7 @@ function detectPorts(): SerialPort[] {
   try {
     if (platform === "win32") {
       // Windows: use WMIC or PowerShell
-      const out = execSync('powershell -Command "Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match \'COM\\d+\' } | Select-Object Name, DeviceID, Manufacturer | ConvertTo-Json"', { encoding: "utf-8", timeout: 5000 });
+      const out = execSync(`powershell -Command "[System.IO.Ports.SerialPort]::GetPortNames() | ForEach-Object { $p=$_; Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -like \\"*$p*\\" } | Select-Object @{N='Port';E={$p}}, Name, DeviceID, Manufacturer } | ConvertTo-Json"`, { encoding: "utf-8", timeout: 8000 });
       try {
         const devices = JSON.parse(out);
         const arr = Array.isArray(devices) ? devices : [devices];
