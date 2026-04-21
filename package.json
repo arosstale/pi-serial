@@ -5,7 +5,7 @@
   "keywords": ["pi-package", "pi-extension", "serial", "hardware", "iot", "arduino", "esp32", "uart"],
   "license": "MIT",
   "author": "artale",
-  "repository": { "type": "git", "url": "https://github.com/arosstale/pi-serial.git" },
+  "repository": { "type": "git", "url": "https://github.com/artale93/pi-serial.git" },
   "extensions": ["extensions/pi-serial.ts"],
   "pi": {
     "commands": ["serial"],
