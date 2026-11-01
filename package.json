@@ -2,13 +2,52 @@
   "name": "@artale/pi-serial",
   "version": "1.0.1",
   "description": "Hardware/IoT interface. List serial ports, identify devices (Arduino, ESP32, 3D printers), send/receive data, monitor sessions.",
-  "keywords": ["pi-package", "pi-extension", "serial", "hardware", "iot", "arduino", "esp32", "uart"],
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "serial",
+    "hardware",
+    "iot",
+    "arduino",
+    "esp32",
+    "uart"
+  ],
   "license": "MIT",
   "author": "artale",
-  "repository": { "type": "git", "url": "https://github.com/artale93/pi-serial.git" },
-  "extensions": ["extensions/pi-serial.ts"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/artale93/gh-repo.git",
+    "directory": "packages/pi-serial"
+  },
+  "extensions": [
+    "extensions/pi-serial.ts"
+  ],
+  "scripts": {
+    "test": "pi -ne --no-tools -e \"extensions/pi-serial.ts\" -p \"reply with one word: loaded\"",
+    "build": "echo \"build ok\""
+  },
   "pi": {
-    "commands": ["serial"],
-    "tools": ["serial_ports", "serial_send", "serial_monitor"]
+    "extensions": [
+      "./extensions/pi-serial.ts"
+    ]
+  },
+  "homepage": "https://gitlab.com/artale93/gh-repo/-/tree/master/packages/pi-serial",
+  "bugs": {
+    "url": "https://gitlab.com/artale93/gh-repo/-/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.0.0"
+  },
+  "files": [
+    "README.md",
+    "extensions/**/*",
+    "src/**/*",
+    "policy/**/*"
+  ],
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.0"
   }
 }

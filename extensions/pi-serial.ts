@@ -12,7 +12,7 @@
  * 
  * Tools: serial_ports, serial_send, serial_monitor
  */
-import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "@sinclair/typebox";
 import { existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -244,7 +244,7 @@ export default function (pi: ExtensionAPI) {
       data: Type.String({ description: "Data to send (e.g., G28 for 3D printer home, AT for modem)" }),
       baudRate: Type.Optional(Type.Number({ description: "Baud rate (default: 9600)" })),
     }),
-    execute: async (params) => {
+    execute: async (_toolCallId, params) => {
       const baud = params.baudRate || 9600;
       serialLog({ action: "send_tool", port: params.port, data: params.data, baudRate: baud });
       return `To send "${params.data}" to ${params.port} at ${baud} baud:\n` +
@@ -260,7 +260,7 @@ export default function (pi: ExtensionAPI) {
       baudRate: Type.Optional(Type.Number({ description: "Baud rate (default: 9600)" })),
       timeout: Type.Optional(Type.Number({ description: "Read timeout in seconds (default: 10)" })),
     }),
-    execute: async (params) => {
+    execute: async (_toolCallId, params) => {
       const baud = params.baudRate || 9600;
       const timeout = params.timeout || 10;
       serialLog({ action: "monitor_tool", port: params.port, baudRate: baud });
