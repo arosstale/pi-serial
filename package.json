@@ -1,6 +1,6 @@
 {
   "name": "@artale/pi-serial",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Hardware/IoT interface. List serial ports, identify devices (Arduino, ESP32, 3D printers), send/receive data, monitor sessions.",
   "keywords": [
     "pi-package",
@@ -16,8 +16,7 @@
   "author": "artale",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/artale93/gh-repo.git",
-    "directory": "packages/pi-serial"
+    "url": "git+https://github.com/arosstale/pi-serial.git"
   },
   "extensions": [
     "extensions/pi-serial.ts"
@@ -31,9 +30,9 @@
       "./extensions/pi-serial.ts"
     ]
   },
-  "homepage": "https://gitlab.com/artale93/gh-repo/-/tree/master/packages/pi-serial",
+  "homepage": "https://github.com/arosstale/pi-serial#readme",
   "bugs": {
-    "url": "https://gitlab.com/artale93/gh-repo/-/issues"
+    "url": "https://github.com/arosstale/pi-serial/issues"
   },
   "publishConfig": {
     "access": "public"
